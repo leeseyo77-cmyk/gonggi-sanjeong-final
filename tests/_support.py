@@ -46,6 +46,9 @@ def app_test(civil=None, discs=None, timeout=1800, query=None):
     OUT.mkdir(exist_ok=True)
     os.environ["GONGGI_DL_DIR"] = str(OUT)
     at = AppTest.from_file(str(REPO / "tests" / "app_wrapper.py"), default_timeout=timeout)
+    # 비밀번호 잠금(auth_gate)은 로그인한 상태로 시작한다 — 잠금 자체는 test_auth_gate에서 확인
+    import time
+    at.session_state["_auth_ok_SCHEDULE"] = time.time()
     for k, v in (query or {}).items():      # 주소창 값(?w=작업 코드 등)
         at.query_params[k] = v
     at.run()

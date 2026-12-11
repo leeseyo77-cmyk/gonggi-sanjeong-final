@@ -128,6 +128,8 @@ except ImportError as e:
         return {"total": 0, "weather": 0, "holidays": 0, "overlap": 0, "rows": [], "formula": ""}
 
 st.set_page_config(page_title="상하수도 공기산정", layout="wide", initial_sidebar_state="expanded")
+from auth_gate import require_password
+require_password("SCHEDULE", "공기산정 — 비밀번호를 입력하세요")
 
 # ══════════════════════════════════════════════════════════════
 # 중간저장 — 연결이 끊기거나 새로 고쳐도 이어서 작업(session_store 참고)

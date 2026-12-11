@@ -18,3 +18,6 @@ desktop.ini
 # 테스트 산출물
 tests/_out/
 보고서 및 부록 excel/
+
+# 비밀번호 해시(auth_gate) — 저장소에 올리지 않는다
+.env

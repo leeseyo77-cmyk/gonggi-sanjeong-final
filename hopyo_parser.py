@@ -47,6 +47,7 @@ v2: 아래 2개 케이스 추가 → 278개 호표로 확대.
 표준 사용
 ---------
     from openpyxl import load_workbook
+    import xlsx_compat  # noqa: F401
     wb = load_workbook(path, read_only=True, data_only=True)
     hopyo_daily = parse_hopyo_daily_amounts(wb)
     # 예) hopyo_daily[74] == (34.48, '본')
@@ -146,6 +147,7 @@ def parse_hopyo_daily_amounts(wb) -> Dict[int, Tuple[float, str]]:
 def parse_hopyo_daily_amounts_from_path(path: str) -> Dict[int, Tuple[float, str]]:
     """파일 경로에서 직접 로드해서 파싱. 통합 외 단독 실행/테스트용 헬퍼."""
     from openpyxl import load_workbook
+    import xlsx_compat  # noqa: F401
     wb = load_workbook(path, read_only=True, data_only=True)
     try:
         return parse_hopyo_daily_amounts(wb)

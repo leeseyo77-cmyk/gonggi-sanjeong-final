@@ -130,7 +130,9 @@ except ImportError as e:
 
 st.set_page_config(page_title="상하수도 공기산정", layout="wide", initial_sidebar_state="expanded")
 from auth_gate import require_password
-require_password("SCHEDULE", "공기산정 — 비밀번호를 입력하세요")
+from toolbox_entry import enter_from_toolbox
+enter_from_toolbox("SCHEDULE")   # 툴박스 [열기]로 들어왔으면 비밀번호 없이 통과
+require_password("SCHEDULE", "공기산정 — 건화 툴박스의 [열기]로 들어오거나 비밀번호를 입력하세요")
 
 # ══════════════════════════════════════════════════════════════
 # 중간저장 — 연결이 끊기거나 새로 고쳐도 이어서 작업(session_store 참고)
@@ -2505,7 +2507,8 @@ with st.sidebar.expander("💾 작업 저장·불러오기", expanded=bool(st.se
             st.error(str(_e))
     if st.button("🆕 새 작업 시작", key="work_new", width="stretch",
                  help="입력값과 올린 파일을 모두 비우고 새 작업 코드로 시작합니다(이전 자동 저장은 7일 뒤 지워짐)."):
-        st.session_state.clear()
+        for _k in [k for k in st.session_state if not str(k).startswith("_auth_")]:   # 로그인은 유지
+            del st.session_state[_k]
         st.query_params.clear()
         st.rerun()
 

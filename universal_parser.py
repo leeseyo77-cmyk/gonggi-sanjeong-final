@@ -1218,6 +1218,7 @@ def _main(argv):
     import warnings
     warnings.filterwarnings("ignore")
     from openpyxl import load_workbook
+    import xlsx_compat  # noqa: F401
 
     if len(argv) < 2:
         print("사용법: python universal_parser.py <엑셀경로> [템플릿id 강제지정]", file=sys.stderr)

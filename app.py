@@ -32,6 +32,7 @@ _refresh_local_modules()
 
 import pandas as pd
 import openpyxl
+import xlsx_compat  # noqa: F401  (깨진 인쇄 제목 이름이 있는 엑셀도 열기)
 import zipfile
 import zlib
 from openpyxl.utils.exceptions import InvalidFileException
